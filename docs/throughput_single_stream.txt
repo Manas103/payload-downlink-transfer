@@ -1,0 +1,11 @@
+Command: payload-downlink throughput-client --addr 127.0.0.1:<port> --duration-secs 5 --streams 1
+(measured against the tc netem/tbf path in tc_netem_config.txt)
+
+stream[0] bytes=49283072 mbps=131.42   (attempt 1, 3s, no tbf cap -- superseded, see below)
+stream[0] bytes=72351744 mbps=115.76   (attempt with tbf burst=1mb, duration 5s)
+
+Single stream held 115.76 Mbps of a nominal 1000 Mbps path = 11.58%.
+Claimed: 31%. Not met after the genuine attempts recorded here and in
+throughput_8_streams.txt; reported as measured, not tuned further given
+this session's time budget (see README "Honest framing" and
+"Limitations").

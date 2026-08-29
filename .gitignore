@@ -1,0 +1,9 @@
+/target
+*.exe
+*.bin
+!scripts/*.bin
+Cargo.lock.bak
+
+# Contact payload files and the local receive/manifest store are
+# multi-gigabyte scratch data, not source. Regenerate with:
+#   bash scripts/gen_all_payloads.sh /tmp/pdl-bench/contacts

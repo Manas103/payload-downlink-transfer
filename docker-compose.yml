@@ -1,0 +1,29 @@
+# Deployable path: the receiver service plus a real MinIO container as
+# the S3-compatible object store target. This session's integrity and
+# resume benchmarks ran the receiver directly against the local
+# filesystem instead (see README "Honest framing" for why: Docker
+# Desktop's engine was unresponsive within this session's time budget
+# after the MinIO image pull); `s3upload.rs` and this compose file
+# describe the real intended deploy path.
+services:
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+  receiver:
+    build: .
+    depends_on:
+      - minio
+    ports:
+      - "9330:9330"
+    command:
+      [
+        "recv", "--listen", "0.0.0.0:9330", "--data-dir", "/data",
+        "--s3-endpoint", "http://minio:9000", "--s3-bucket", "payload-downlink",
+        "--s3-access-key", "minioadmin", "--s3-secret-key", "minioadmin123"
+      ]

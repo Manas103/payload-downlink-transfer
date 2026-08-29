@@ -1,0 +1,34 @@
+contact_id,file_size_bytes,ok,attempts,drops_injected,message
+contact-00,402653184,true,2,1,sha256 match
+contact-01,469762048,true,2,1,sha256 match
+contact-02,536870912,true,2,1,sha256 match
+contact-03,603979776,true,2,1,sha256 match
+contact-04,671088640,true,2,1,sha256 match
+contact-05,402653184,true,2,1,sha256 match
+contact-06,469762048,true,2,1,sha256 match
+contact-07,536870912,true,2,1,sha256 match
+contact-08,603979776,true,2,1,sha256 match
+contact-09,671088640,true,2,1,sha256 match
+contact-10,402653184,true,2,1,sha256 match
+contact-11,469762048,true,2,1,sha256 match
+contact-12,536870912,true,1,0,sha256 match
+contact-13,603979776,true,1,0,sha256 match
+contact-14,671088640,true,1,0,sha256 match
+contact-15,402653184,true,1,0,sha256 match
+contact-16,469762048,true,1,0,sha256 match
+contact-17,536870912,true,1,0,sha256 match
+contact-18,603979776,true,1,0,sha256 match
+contact-19,671088640,true,1,0,sha256 match
+
+summary: pass=20 fail=0 of 20, total_drops_injected=12
+receiver log tail:
+[2m2026-08-29T15:42:57.378486Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m accepted connection from 127.0.0.1:57280
+[2m2026-08-29T15:42:57.379966Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m contact contact-15: resuming from chunk 0 of 96 (file_size=402653184)
+[2m2026-08-29T15:42:57.742356Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m accepted connection from 127.0.0.1:57292
+[2m2026-08-29T15:42:57.743916Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m contact contact-16: resuming from chunk 0 of 112 (file_size=469762048)
+[2m2026-08-29T15:42:59.228599Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m accepted connection from 127.0.0.1:57294
+[2m2026-08-29T15:42:59.230183Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m contact contact-17: resuming from chunk 0 of 128 (file_size=536870912)
+[2m2026-08-29T15:43:01.017586Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m accepted connection from 127.0.0.1:57306
+[2m2026-08-29T15:43:01.019225Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m contact contact-18: resuming from chunk 0 of 144 (file_size=603979776)
+[2m2026-08-29T15:43:03.023380Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m accepted connection from 127.0.0.1:41704
+[2m2026-08-29T15:43:03.025003Z[0m [32m INFO[0m [2mpayload_downlink_transfer::receiver[0m[2m:[0m contact contact-19: resuming from chunk 0 of 160 (file_size=671088640)

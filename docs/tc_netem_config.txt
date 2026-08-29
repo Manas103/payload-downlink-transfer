@@ -1,0 +1,20 @@
+tc netem/tbf configuration used on WSL2 loopback (lo) to emulate the
+1 Gbps / 80ms RTT / 0.5% loss path:
+
+sudo tc qdisc add dev lo root handle 1: netem delay 80ms loss 0.5%
+sudo tc qdisc add dev lo parent 1: handle 2: tbf rate 1000mbit burst 1mb latency 50ms
+
+Verified with `tc qdisc show dev lo`:
+
+qdisc netem 1: root refcnt 2 limit 1000 delay 80ms loss 0.5%
+qdisc tbf 2: parent 1: rate 1Gbit burst 1048500b lat 50ms
+
+Torn down after each run with `sudo tc qdisc del dev lo root`, restoring
+the interface to `qdisc noqueue 0: root refcnt 2`.
+
+Note: a first attempt used `tbf ... burst 32kb`, which reproducibly hung
+the throughput client indefinitely on this machine (a burst size that
+small relative to a 1Gbit token rate appears to starve the writer under
+this WSL2 kernel's netem+tbf stacking). Increasing burst to 1mb fixed
+this; disclosed here because it is exactly the kind of measurement
+detail this project's "something that breaks" convention asks for.

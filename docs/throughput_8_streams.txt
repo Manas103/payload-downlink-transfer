@@ -1,0 +1,21 @@
+Command: payload-downlink throughput-client --addr 127.0.0.1:<port> --duration-secs 8|15 --streams 8
+(measured against the tc netem/tbf path in tc_netem_config.txt)
+
+Attempt 1 (8s duration):
+stream[0..7] mbps = 121.63, 72.35, 59.77, 51.38, 56.62, 61.87, 101.71, 39.85
+aggregate bytes=565182464 duration_secs=8 mbps=565.18   -> 56.52% of 1000 Mbps
+
+Attempt 2 (15s duration):
+stream[0..7] mbps = 68.23, 77.18, 39.71, 63.19, 66.55, 86.12, 46.98, 74.94
+aggregate bytes=980418560 duration_secs=15 mbps=522.89  -> 52.29% of 1000 Mbps
+
+8 parallel streams held 52.3-56.5% of the nominal 1000 Mbps path across
+two genuine attempts (longer duration did not improve it). Claimed: 92%.
+Not met; reported as measured. The likely bound is per-stream TCP
+congestion control under an 80ms RTT and 0.5% loss reaching a
+throughput ceiling well before 8 streams can fill a 1Gbit token bucket,
+compounded by WSL2's virtualized loopback scheduling (the same noise
+source telemetry-ground-station's README documents for its own p99
+latency). A third attempt was not run given this session's time budget;
+per this project's measurement rule, the value measured here is
+reported rather than tuned toward the target.
